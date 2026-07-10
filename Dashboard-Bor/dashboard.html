@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Borracharia do Tião</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar {
+            width: 240px;
+            min-width: 240px;
+            background-color: #ffffff;
+        }
+
+        .sidebar .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #212529;
+        }
+
+        .sidebar .nav-link:hover, 
+        .sidebar .nav-link.active {
+            background-color: #f1f3f5;
+            color: #000 !important;
+        }
+
+        .sidebar .nav-link.text-danger:hover {
+            background-color: #fff5f5;
+            color: #dc3545 !important;
+        }
+
+        /* Cards de Métrica Superiores */
+        .metric-card {
+            background-color: #ffffff !important;
+            border-radius: 12px !important;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .metric-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        /* Área dos Gráficos */
+        .chart-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex">
+        <nav class="sidebar border-end vh-100 position-sticky top-0 p-3 d-flex flex-column">
+            <div class="brand mb-4 px-2">
+                <h5 class="fw-bold m-0"><i class="bi bi-car-front-fill"></i> Borracharia do Tião</h5>
+            </div>
+            
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="nav-link active py-2 px-3 rounded" href="dashboard.html"><i class="bi bi-house-door me-3"></i>Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="gestaoclientes.html"><i class="bi bi-people me-3"></i>Gestão de Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="#"><i class="bi bi-file-earmark-text me-3"></i>Ordens de Serviço</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="#"><i class="bi bi-box me-3"></i>Estoque</a>
+                </li>
+            </ul>
+
+            <div class="mt-auto border-top pt-3">
+                <a class="nav-link text-danger py-2 px-3 rounded" href="login.html">
+                    <i class="bi bi-box-arrow-left me-3"></i>Sair
+                </a>
+            </div>
+        </nav>
+
+        <main class="flex-grow-1 p-4 bg-light-subtle">
+            <h2 class="fw-bold mb-4 text-secondary">Dashboard Inicial</h2>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="metric-title">Faturamento (Mês)</span>
+                            <i class="bi bi-currency-dollar fs-4 text-success"></i>
+                        </div>
+                        <div class="metric-value">R$ 14.350,00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="metric-title">OS Concluídas Hoje</span>
+                            <i class="bi bi-check-circle fs-4 text-primary"></i>
+                        </div>
+                        <div class="metric-value">18</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="metric-title">Fila de Espera</span>
+                            <i class="bi bi-clock-history fs-4 text-warning"></i>
+                        </div>
+                        <div class="metric-value">5 carros</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="metric-title">Ticket Médio / OS</span>
+                            <i class="bi bi-graph-up-arrow fs-4 text-info"></i>
+                        </div>
+                        <div class="metric-value">R$ 125,50</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-7">
+                    <div class="chart-container">
+                        <h6 class="fw-bold text-secondary mb-3">Movimentação Semanal (Fluxo de Caixa)</h6>
+                        <canvas id="weeklyChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="chart-container">
+                        <h6 class="fw-bold text-secondary mb-3">Serviços Mais Procurados (Qtd.)</h6>
+                        <canvas id="servicesChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Gráfico Semanal (Linhas)
+        const ctxWeekly = document.getElementById('weeklyChart').getContext('2d');
+        new Chart(ctxWeekly, {
+            type: 'line',
+            data: {
+                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+                datasets: [{
+                    label: 'Faturamento por Dia (R$)',
+                    data: [1200, 1500, 1100, 1900, 2800, 3500],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Gráfico de Serviços (Barras Horizontais)
+        const ctxServices = document.getElementById('servicesChart').getContext('2d');
+        new Chart(ctxServices, {
+            type: 'bar',
+            data: {
+                labels: ['Conserto/Remendo', 'Troca de Pneu', 'Alinhamento', 'Balanceamento'],
+                datasets: [{
+                    label: 'Atendimentos',
+                    data: [45, 25, 15, 10],
+                    backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#0dcaf0'],
+                    borderRadius: 4
+                }]
+            },
+            options: { 
+                indexAxis: 'y', // Inverte o eixo para tornar as barras horizontais
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Ordem de Serviço - Borracharia do Tião</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* Configurações Gerais do Layout */
+        body {
+            background-color: #f8f9fa;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sidebar Estilizada unificada */
+        .sidebar {
+            width: 240px;
+            min-width: 240px;
+            background-color: #ffffff;
+        }
+
+        .sidebar .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #212529;
+        }
+
+        .sidebar .nav-link:hover, 
+        .sidebar .nav-link.active {
+            background-color: #f1f3f5;
+            color: #000 !important;
+        }
+
+        .sidebar .nav-link.text-danger:hover {
+            background-color: #fff5f5;
+            color: #dc3545 !important;
+        }
+
+        /* Centralização do Card de Consulta Central */
+        .content-container {
+            min-height: calc(100vh - 48px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card de Nova OS conforme o protótipo */
+        .os-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            padding: 3.5rem 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Estilização dos inputs e opções cinzas */
+        .form-control-custom {
+            background-color: #e9ecef !important;
+            border: none !important;
+            border-radius: 4px !important;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control-custom:focus {
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15) !important;
+        }
+
+        /* Opções de Escolha (CPF / CNPJ) */
+        .radio-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #212529;
+            cursor: pointer;
+        }
+
+        /* Botão Consultar Cinza Azulado */
+        .btn-consult {
+            background-color: #e2e6ea;
+            color: #212529;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-consult:hover {
+            background-color: #dae0e5;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex">
+        <nav class="sidebar border-end vh-100 position-sticky top-0 p-3 d-flex flex-column">
+            <div class="brand mb-4 px-2">
+                <h5 class="fw-bold m-0"><i class="bi bi-car-front-fill"></i> Borracharia do Tião</h5>
+            </div>
+            
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="dashboard.html"><i class="bi bi-house-door me-3"></i>Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="gestaoclientes.html"><i class="bi bi-people me-3"></i>Gestão de Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active py-2 px-3 rounded" href="nova_os.html"><i class="bi bi-file-earmark-text me-3"></i>Ordens de Serviço</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark py-2 px-3 rounded" href="#"><i class="bi bi-box me-3"></i>Estoque</a>
+                </li>
+            </ul>
+
+            <div class="mt-auto border-top pt-3">
+                <a class="nav-link text-danger py-2 px-3 rounded" href="login.html">
+                    <i class="bi bi-box-arrow-left me-3"></i>Sair
+                </a>
+            </div>
+        </nav>
+
+        <main class="flex-grow-1 p-4 bg-light-subtle">
+            <div class="content-container">
+                
+                <div class="os-card text-center">
+                    <h3 class="fw-bold text-dark mb-4 px-3" style="line-height: 1.4;">Crie nova Ordem de Serviço</h3>
+                    
+                    <form action="gestaoclientes.html" method="GET">
+                        
+                        <div class="text-start mb-3">
+                            <span class="d-block small fw-bold text-dark mb-2" style="font-size: 0.8rem;">Escolha:</span>
+                            <div class="d-flex gap-4 radio-group">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoDocumento" id="cpf" checked>
+                                    <label class="form-check-label" for="cpf">CPF</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoDocumento" id="cnpj">
+                                    <label class="form-check-label" for="cnpj">CNPJ</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <input type="text" class="form-control form-control-custom text-muted" placeholder="Digite apenas números" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-consult w-100">Consultar</button>
+
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
